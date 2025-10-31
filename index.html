@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>REX AI — Neon Interface (Static)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="header">
+      <div class="title">REX AI</div>
+      <div class="subtitle">Futuristic Neon Interface</div>
+    </header>
+
+    <main class="main">
+      <aside class="config">
+        <div class="cfg-title">Configuration</div>
+
+        <label class="lbl">API Key</label>
+        <input id="apiKey" class="input" placeholder="Paste OpenRouter API key here" />
+
+        <label class="lbl">Model</label>
+        <input id="modelName" class="input" placeholder="Model (e.g. deepseek/...)" />
+
+        <button id="saveConfig" class="btn primary">Save Config</button>
+        <button id="viewHistory" class="btn">View History</button>
+        <button id="manageBrain" class="btn">Manage Brain</button>
+
+        <div class="tip">Tip: Keep your API key private (client-side storage is insecure)</div>
+      </aside>
+
+      <section class="chat-panel">
+        <div id="chatDisplay" class="chat-display" aria-live="polite"></div>
+
+        <div class="input-row">
+          <input id="userInput" class="chat-input" placeholder="Ask me anything..." />
+          <button id="sendBtn" class="btn primary">SEND</button>
+          <button id="clearBtn" class="btn">CLEAR</button>
+        </div>
+
+        <div id="statusBar" class="status">Model: <span id="statusModel">-</span> | API: <span id="statusApi">not set</span> | Brain: <span id="statusBrain">0</span> items</div>
+      </section>
+    </main>
+  </div>
+
+  <!-- History / Manage Modal Templates -->
+  <div id="modalRoot"></div>
+
+  <div id="loading" class="loading hidden">
+    <div class="loading-panel">
+      <div class="spinner"></div>
+      <div class="loading-text">REX AI is Thinking...</div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
